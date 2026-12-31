@@ -113,7 +113,7 @@ final class AppRepo {
     }
 
     boolean hideOthers() {
-        return sp.getBoolean(KEY_HIDE, true);
+        return sp.getBoolean(KEY_HIDE, false);
     }
 
     void setHideOthers(boolean on) {

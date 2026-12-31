@@ -14,6 +14,8 @@ import android.net.Uri;
 import android.os.BatteryManager;
 import android.os.Build;
 import android.provider.Settings;
+import android.view.inputmethod.InputMethodInfo;
+import android.view.inputmethod.InputMethodManager;
 
 import com.mk.kiosk.Kiosk;
 
@@ -274,6 +276,15 @@ final class LauncherPolicy {
         // go - no launcher, and no way to reach one.
         keep.addAll(homePackages(ctx));
         keep.addAll(HELPERS);
+
+        // Input methods must remain installed and enabled for text entry.
+        InputMethodManager imm = (InputMethodManager)
+                ctx.getSystemService(Context.INPUT_METHOD_SERVICE);
+        if (imm != null) {
+            for (InputMethodInfo ime : imm.getInputMethodList()) {
+                keep.add(ime.getPackageName());
+            }
+        }
         if (repo.allowBrowser()) keep.addAll(browserPackages(ctx));
 
         // un-hide what is allowed before hiding anything else, so a package can

@@ -113,7 +113,7 @@ public class LauncherActivity extends Activity {
 
     /* ---- the way in: seven taps top-left, then two top-right ---- */
 
-    private static final int LEFT_TAPS = 7;
+    private static final int LEFT_TAPS = 3;
     private static final int RIGHT_TAPS = 2;
     private static final long WINDOW_MS = 3000L;
     private static final float CORNER = 0.15f;
